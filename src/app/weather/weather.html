@@ -1,0 +1,32 @@
+<h2>🌍 Application météo</h2>
+
+<input [(ngModel)]="city" placeholder="Entrer une ville" />
+<button (click)="searchWeather()">Rechercher</button>
+
+<!-- LOADER -->
+<p *ngIf="loading">
+  ⏳ Chargement...
+</p>
+
+<!-- ERREUR -->
+<p *ngIf="errorMessage" style="color: red;">
+  {{ errorMessage }}
+</p>
+
+<!-- DONNÉES -->
+<div *ngIf="weatherData">
+
+  <h3>📍 {{ weatherData.name }}, {{ weatherData.sys.country }}</h3>
+
+  <p>🌡 Température : {{ weatherData.main.temp }} °C</p>
+  <p>🤒 Ressenti : {{ weatherData.main.feels_like }} °C</p>
+
+  <p>☁️ Météo : {{ weatherData.weather[0].description }}</p>
+
+  <p>💧 Humidité : {{ weatherData.main.humidity }}%</p>
+  <p>💨 Vent : {{ weatherData.wind.speed }} m/s</p>
+
+  <p>🌅 Lever du soleil : {{ weatherData.sys.sunrise * 1000 | date:'HH:mm' }}</p>
+  <p>🌇 Coucher du soleil : {{ weatherData.sys.sunset * 1000 | date:'HH:mm' }}</p>
+
+</div>
