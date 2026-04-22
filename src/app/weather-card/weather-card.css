@@ -1,0 +1,14 @@
+.main-bg {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #166336, #112951, #166336);
+}
+
+.card-custom {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 20px;
+  border-radius: 15px;
+}
+
+.card-custom img {
+  margin-bottom: 10px;
+}

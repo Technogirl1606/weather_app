@@ -1,0 +1,71 @@
+<div class="container-fluid main-bg text-white p-4">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between">
+    <div>
+      <h2>{{ weatherData?.name }}</h2>
+      <p>{{ weatherData?.sys.country }}</p>
+    </div>
+
+    <div class="text-end">
+      <h4>{{ currentTime }}</h4>
+      <p>{{ currentDate }}</p>
+    </div>
+  </div>
+
+  <!-- ERREUR -->
+   <p *ngIf="errorMessage" style="color: red;">{{ errorMessage }}</p>
+
+  <!-- METEO -->
+  <div class="text-center my-3">
+    <img src="meteo.png" width="100">
+    <h1 class="display-1">{{ weatherData?.main.temp }}°C</h1>
+    <p>{{ weatherData?.weather[0].description }}</p>
+  </div>
+
+  <!-- 5 DONNEES -->
+  <div class="row text-center">
+
+    <div class="col-md-4 col-6 mb-3">
+      <div class="card-custom">
+        <img src="wind.png" width="40">
+        <h5>{{ weatherData?.wind.speed }} km/h</h5>
+        <p>VENT</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-6 mb-3">
+      <div class="card-custom">
+        <img src="humidite.png" width="40">
+        <h5>{{ weatherData?.main.humidity }}%</h5>
+        <p>HUMIDITÉ</p>
+      </div>
+    </div>
+
+    <div class="col-md-4 col-6 mb-3">
+      <div class="card-custom">
+        <img src="sun.png" width="40">
+        <h5>{{ weatherData?.main.feels_like }}°C</h5>
+        <p>TEMPERATURE</p>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-6 mb-3">
+      <div class="card-custom">
+        <img src="Levee.png" width="40">
+        <h5>{{ weatherData?.sys.sunrise * 1000 | date:'HH:mm' }}</h5>
+        <p>Levee du soleil</p>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-6 mb-3">
+      <div class="card-custom">
+        <img src="Couchee.png" width="40">
+        <h5>{{ weatherData?.sys.sunset * 1000 | date:'HH:mm' }}</h5>
+        <p>Couchee du soleil</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>

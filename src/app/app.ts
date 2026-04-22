@@ -1,12 +1,26 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { WeatherCardComponent } from './weather-card/weather-card';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
+  imports: [CommonModule, FormsModule, WeatherCardComponent],
   templateUrl: './app.html',
-  styleUrl: './app.css'
+  styleUrls: ['./app.css']
 })
 export class App {
-  protected readonly title = signal('app_anglar');
+  city: string = '';
+  searchedCity: string = '';
+  erreur: string | null = null;
+
+  searchCity() {
+    if (!this.city.trim()) {
+      this.erreur = "Veuillez entrer le nom d'une ville.";
+      return;
+    }
+    this.erreur = null;
+    this.searchedCity = this.city; // ← déclenche la recherche
+  }
 }
