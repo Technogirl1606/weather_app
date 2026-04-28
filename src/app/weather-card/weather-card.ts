@@ -1,4 +1,4 @@
-import { Component, OnInit, Input, OnChanges, SimpleChanges } from '@angular/core';
+import { Component, OnInit, Input, Output, EventEmitter, OnChanges, SimpleChanges } from '@angular/core';
 import { WeatherService } from '../weather';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
@@ -13,11 +13,10 @@ import { CommonModule } from '@angular/common';
 })
 export class WeatherCardComponent implements OnInit, OnChanges {
   @Input() cityInput: string ='';
+  @Output() errorChange = new EventEmitter<string>();
 
   city: string = '';
   weatherData: any;
-  erreur: string = '';
-  errorMessage: string = '';
   loading: boolean = false;
 
   currentTime: string = '';
@@ -37,11 +36,17 @@ export class WeatherCardComponent implements OnInit, OnChanges {
       const newCity = changes['cityInput'].currentValue;
       const oldCity = changes['cityInput'].previousValue;
       //ne relance la recherche que si la nouvelle ville est différente de l'ancienne et n'est pas vide
-      if (newCity && newCity.trim() !== '' && newCity !== oldCity) {
-        this.city = newCity;
-        this.searchWeather();
+      if (!newCity || newCity.trim() === '' ) {
+        this.errorChange.emit('Veuillez entrer le nom d\'une ville ❗');
+        this.weatherData = null;
+        return
       }
-    }
+        if (newCity !== oldCity) {
+          this.city = newCity;
+          this.searchWeather();
+        }
+      }
+    
   }
 
   updateTime() {
@@ -51,28 +56,22 @@ export class WeatherCardComponent implements OnInit, OnChanges {
   }
 
   searchWeather() {
-  if (!this.city || this.city.trim() === '') {
-    this.errorMessage = 'Veuillez entrer une ville ❗';
-    this.weatherData = null;
-    return;
-  }
-
-  this.errorMessage = ''; // ← réinitialise l'erreur avant la recherche
-  this.loading = true;    // ← active le loader
+    this.errorChange.emit(''); // ← réinitialise l'erreur avant la recherche
+    this.loading = true;    // ← active le loader
 
   this.weatherService.getWeather(this.city).subscribe(
     (data: any) => {
       this.weatherData = data;
-      this.errorMessage = ''; // ← efface l'erreur si succès
+      this.errorChange.emit(''); // ← efface l'erreur si succès
       this.loading = false;
     },
     (error) => {
       this.loading = false;
       this.weatherData = null; // ← efface les anciennes données
       if (error.status === 404) {
-        this.errorMessage = 'Ville introuvable 😕';
+        this.errorChange.emit('Ville introuvable 😕');
       } else {
-        this.errorMessage = 'Erreur réseau ❌';
+        this.errorChange.emit('Erreur réseau ❌');
       }
     }
   );

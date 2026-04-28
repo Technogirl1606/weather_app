@@ -15,12 +15,11 @@ export class App {
   searchedCity: string = '';
   erreur: string | null = null;
 
-  searchCity() {
-    if (!this.city.trim()) {
-      this.erreur = "Veuillez entrer le nom d'une ville.";
-      return;
-    }
-    this.erreur = null;
-    this.searchedCity = this.city; // ← déclenche la recherche
+   searchCity() {
+    this.searchedCity = this.city.trim();
+  }
+
+  recevoirErreur(msg: string) {
+    this.erreur = msg;
   }
 }
